@@ -54,3 +54,15 @@ npm test          # node:test, no dependencies
 npm run fixtures  # regenerate fixtures/*.jsonl
 npm run check     # report on the three fixtures
 ```
+
+## Accuracy notice
+
+This is a **local heuristic**, not Trajector's server-side acceptance decision or reward ledger. Do not use its `accepted`, `held`, `rejected` or reward estimate as a guarantee of payment.
+
+Known accuracy gaps tracked in [issue #1](https://github.com/idzaer1234-crypto/trajector.publicai/issues/1):
+- Official reward multipliers are applied per model call, not once to the session's primary model.
+- Proxy visibility changes the reward per call; a single session-wide `--no-proxy` switch cannot represent mixed visibility.
+- Main-conversation and subagent checks are not all aggregated in the same way.
+- A mixed-model session/subagent can be held for review or as "no buyer yet"; a local model mismatch alone is not enough to infer final server status.
+
+Use the official [Rewards rules](https://docs.publicai.io/publicai-documentation/publicai-trajector-cli/rewards) and the **My data** status in your Trajector account as the source of truth.
